@@ -1,0 +1,17 @@
+# MOI Marketing Intelligence Platform — Database
+
+- `schema.sql` — full schema v0.1 for PostgreSQL 15+ / Supabase (Phase 1–3, Phase 4 frame).
+- `test/supabase_stub.sql` — stands in for Supabase's `auth` schema and roles on plain Postgres.
+- `test/smoke_test.sql` — checks tenant isolation, approval/consent rules, revision reset,
+  audit log, metric engine, attribution and row-level security.
+
+Run locally:
+
+```bash
+createdb moi
+psql -d moi -v ON_ERROR_STOP=1 -f test/supabase_stub.sql -f schema.sql -f test/smoke_test.sql
+# ends with: SMOKE TEST PASSED
+```
+
+On Supabase, apply `schema.sql` only (skip the stub). The design notes live in the
+"MOI Marketing Intelligence Platform — Database Schema" doc.
