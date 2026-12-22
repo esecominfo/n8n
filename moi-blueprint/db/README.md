@@ -15,3 +15,13 @@ psql -d moi -v ON_ERROR_STOP=1 -f test/supabase_stub.sql -f schema.sql -f test/s
 
 On Supabase, apply `schema.sql` only (skip the stub). The design notes live in the
 "MOI Marketing Intelligence Platform — Database Schema" doc.
+
+## Deployed
+
+Applied to the Supabase project `moi-data` on 2026-12-22 as five migrations
+(`moi_mi_01` … `moi_mi_05`), next to the check-in app's tables in `public`.
+Object counts were checked against a local run of this file, and the
+security advisor reports nothing for the new schemas. The tenant row
+`slug = 'moi'` exists; memberships are added once staff accounts are created
+in Supabase Auth. `test/smoke_test.sql` is for local databases only: it
+writes rows, and `governance.audit_log` cannot be cleaned afterwards.

@@ -1317,6 +1317,24 @@ grant select, insert, update, delete on all tables in schema core, content, raw,
 grant execute on all functions in schema core, content, metrics, crm to authenticated;
 revoke update, delete on governance.audit_log from authenticated;
 
+-- Pin search_path on every function (Supabase advisor 0011); bodies are schema-qualified.
+alter function core.platform_slug(core.platform) set search_path = '';
+alter function core.touch_updated_at() set search_path = '';
+alter function core.local_date(uuid, timestamptz) set search_path = '';
+alter function content.tracked_url(content.content_versions) set search_path = '';
+alter function content.enforce_approval_rules() set search_path = '';
+alter function content.version_edit_resets_review() set search_path = '';
+alter function governance.audit_log_is_append_only() set search_path = '';
+alter function crm.rebuild_attribution(uuid) set search_path = '';
+alter function metrics.kpi_summary(uuid, date, date) set search_path = '';
+
+-- n8n writes with the service role (bypasses RLS but still needs privileges).
+grant usage on schema core, content, raw, metrics, crm, governance, intel, ai to service_role;
+grant all on all tables in schema core, content, raw, metrics, crm, governance, intel, ai to service_role;
+grant all on all sequences in schema core, content, raw, metrics, crm, governance, intel, ai to service_role;
+grant execute on all functions in schema core, content, metrics, crm, governance to service_role;
+grant usage on all sequences in schema core, content, raw, metrics, crm, governance, intel, ai to authenticated;
+
 -- =============================================================================
 -- Seed: metric definitions (global)
 -- =============================================================================
