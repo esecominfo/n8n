@@ -391,13 +391,17 @@ create table metrics.metric_definitions (
   description             text
 );
 
--- How each platform's own field maps to our metric, and how its definition differs.
+-- How each platform's own field maps to our metric, how its definition differs,
+-- and from when. A platform that changes a definition gets a new row with a new
+-- effective_from (e.g. Instagram impressions -> views on 2025-04-21, YouTube
+-- counting co-views from 2026-11-16), so reports can flag comparisons across it.
 create table metrics.platform_metric_mappings (
-  platform      core.platform not null,
-  metric_key    text not null references metrics.metric_definitions(key),
-  source_field  text not null,
+  platform        core.platform not null,
+  metric_key      text not null references metrics.metric_definitions(key),
+  effective_from  date not null default '2000-01-01',
+  source_field    text not null,
   definition_note text,
-  primary key (platform, metric_key)
+  primary key (platform, metric_key, effective_from)
 );
 
 create table metrics.post_snapshots (
