@@ -50,3 +50,6 @@ creator flow under RLS (local databases only).
 
 `approvals.sql` (migration `moi_mi_09_approvals`): `content.decide_version` and the `content.review_items`
 view. `test/approvals_flow.sql` walks submit → reject with reason → fix → approve under RLS (local only).
+
+`dashboard.sql` (migration `moi_mi_10_dashboard`): `core.dashboard_kpis(p_days)` wraps
+`metrics.kpi_summary` for the signed-in owner/manager/viewer, returning every metric definition.

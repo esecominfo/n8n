@@ -4,6 +4,7 @@ import { useAuth } from './auth';
 import { CURRENT_PHASE } from './config';
 import { canSee, canUseStudio, homeFor, isLive, PAGES } from './nav';
 import { Calendar } from './pages/Calendar';
+import { Overview } from './pages/Overview';
 import { Review } from './pages/Review';
 import { Studio } from './pages/Studio';
 import { Login } from './pages/Login';
@@ -21,6 +22,12 @@ function Message({ title, body, action }: { title: string; body: string; action?
     </div>
   );
 }
+
+const PAGE_VIEWS: Record<string, ReactNode> = {
+  '/tong-quan': <Overview />,
+  '/lich-noi-dung': <Calendar />,
+  '/duyet-bai': <Review />,
+};
 
 export function App() {
   const { loading, session, membership, error, signOut } = useAuth();
@@ -54,7 +61,7 @@ export function App() {
           <Route
             key={p.path}
             path={p.path}
-            element={p.path === '/lich-noi-dung' ? <Calendar /> : p.path === '/duyet-bai' ? <Review /> : <Placeholder page={p} />}
+            element={PAGE_VIEWS[p.path] ?? <Placeholder page={p} />}
           />
         ))}
         {canUseStudio(roles) && <Route path="/studio/:id" element={<Studio />} />}

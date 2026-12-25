@@ -46,3 +46,9 @@ The rules live in `src/nav.ts`.
 - Decisions call `content.decide_version` (DB checks role, revision, reason). Marketing: owner/manager.
   Medical: owner/medical_reviewer, only when the post needs it. Both approved → version approved.
 - A sent-back post shows its reasons in Content Studio; editing the caption starts a new revision.
+
+## Sprint 3: Tổng quan (Phase 1)
+
+- `/tong-quan`: "Việc cần làm" (overdue or next-48h posts not approved, failed posts, sent-back posts,
+  waiting reviews), 10 KPI tiles for the last 7 full days vs the 7 before (from `core.dashboard_kpis`),
+  and upcoming posts. Missing data shows "— chưa có dữ liệu", never 0. Reach is not summed across platforms.
