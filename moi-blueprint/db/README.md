@@ -25,3 +25,13 @@ security advisor reports nothing for the new schemas. The tenant row
 `slug = 'moi'` exists; memberships are added once staff accounts are created
 in Supabase Auth. `test/smoke_test.sql` is for local databases only: it
 writes rows, and `governance.audit_log` cannot be cleaned afterwards.
+
+## leadcrm (small lead CRM)
+
+`leadcrm.sql` creates the `leadcrm` schema in moi-data, applied as migration `leadcrm_01_schema`.
+It is separate from `public` (check-in app) and `crm` (marketing mirror of GHL).
+
+- Tables: staff, pipeline_stages, sources, services, leads, activities, tasks.
+- RLS: only Auth users listed as active in `leadcrm.staff` can read or write; only admins delete leads or manage staff and lookups; activities are append-only.
+- Before using it from `supabase-js`, add `leadcrm` under Project Settings → Data API → Exposed schemas, then call `supabase.schema('leadcrm')`.
+- Keep treatment or medical details out of this schema.
