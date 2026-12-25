@@ -45,3 +45,8 @@ It is separate from `public` (check-in app) and `crm` (marketing mirror of GHL).
 the `content.calendar_entries` view, EXECUTE revoked on definer functions, and a fix so editing a
 caption through the API can write `version_revisions`. `test/studio_creator_flow.sql` checks the
 creator flow under RLS (local databases only).
+
+## Sprint 3 additions
+
+`approvals.sql` (migration `moi_mi_09_approvals`): `content.decide_version` and the `content.review_items`
+view. `test/approvals_flow.sql` walks submit → reject with reason → fix → approve under RLS (local only).

@@ -21,6 +21,7 @@ import {
   type ItemDraft,
   type VersionDraft,
 } from '../content';
+import { listReview } from '../review';
 import { fromCaInput, toCaInput } from '../time';
 
 const LANGUAGE_LABEL = { en: 'English', es: 'Español', vi: 'Tiếng Việt' } as const;
@@ -40,6 +41,7 @@ export function Studio() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState<string | null>(null);
+  const [reasons, setReasons] = useState<Record<string, string[]>>({});
 
   useEffect(() => {
     listCampaigns().then(setCampaigns).catch(() => setCampaigns([]));
@@ -59,6 +61,17 @@ export function Studio() {
         setItem(it);
         setVersions(vs.length ? vs : [emptyVersion('instagram')]);
         setRemoved([]);
+        return listReview(['rejected'], id);
+      })
+      .then((rows) => {
+        const map: Record<string, string[]> = {};
+        for (const r of rows) {
+          map[r.versionId] = [
+            r.marketingReason && `Marketing: ${r.marketingReason}`,
+            r.medicalReason && `Y khoa: ${r.medicalReason}`,
+          ].filter((x): x is string => !!x);
+        }
+        setReasons(map);
       })
       .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)))
       .finally(() => setLoading(false));
@@ -249,6 +262,11 @@ export function Studio() {
             <div className="wide muted utm">
               Link UTM: {preview ?? (v.destinationUrl ? 'sinh sau khi lưu' : '— thêm link đích để có link UTM')}
             </div>
+            {v.status === 'rejected' && v.id && (reasons[v.id]?.length ?? 0) > 0 && (
+              <div className="wide warn">
+                Bị trả lại — {reasons[v.id].join(' · ')}. Sửa xong bấm “Gửi duyệt” để duyệt lại.
+              </div>
+            )}
             {locked && (
               <div className="wide warn">Bài này đã duyệt. Sửa caption hoặc hashtag sẽ đưa bài về trạng thái chờ duyệt lại.</div>
             )}

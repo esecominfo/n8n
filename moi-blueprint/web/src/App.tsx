@@ -4,6 +4,7 @@ import { useAuth } from './auth';
 import { CURRENT_PHASE } from './config';
 import { canSee, canUseStudio, homeFor, isLive, PAGES } from './nav';
 import { Calendar } from './pages/Calendar';
+import { Review } from './pages/Review';
 import { Studio } from './pages/Studio';
 import { Login } from './pages/Login';
 import { Placeholder } from './pages/Placeholder';
@@ -53,7 +54,7 @@ export function App() {
           <Route
             key={p.path}
             path={p.path}
-            element={p.path === '/lich-noi-dung' ? <Calendar /> : <Placeholder page={p} />}
+            element={p.path === '/lich-noi-dung' ? <Calendar /> : p.path === '/duyet-bai' ? <Review /> : <Placeholder page={p} />}
           />
         ))}
         {canUseStudio(roles) && <Route path="/studio/:id" element={<Studio />} />}
