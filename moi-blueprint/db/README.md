@@ -37,3 +37,11 @@ It is separate from `public` (check-in app) and `crm` (marketing mirror of GHL).
 - Keep treatment or medical details out of this schema.
 
 > **Status (parked):** leadcrm is on hold. It may overlap with another CRM being built separately; decide whether to keep, merge or drop it before building on it. Nothing reads or writes it yet.
+
+## Sprint 2 additions
+
+`studio_calendar.sql` runs after `schema.sql` (migrations `moi_mi_06` … `moi_mi_08`):
+`content_versions.planned_at`, auto item codes (`MOI-0001`), auto tracking codes (`MOI-0001-IG`),
+the `content.calendar_entries` view, EXECUTE revoked on definer functions, and a fix so editing a
+caption through the API can write `version_revisions`. `test/studio_creator_flow.sql` checks the
+creator flow under RLS (local databases only).

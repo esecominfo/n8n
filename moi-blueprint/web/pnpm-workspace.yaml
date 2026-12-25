@@ -1,0 +1,12 @@
+# This app is its own pnpm root, separate from the n8n monorepo around it.
+packages:
+  - .
+
+# Three transitive packages pinned to releases older than strict minimumReleaseAge policies require.
+overrides:
+  electron-to-chromium: 1.5.514
+  node-releases: 2.0.70
+  update-browserslist-db: 1.4.0
+
+# esbuild ships its binary as an optional dependency; its install script is not needed.
+strictDepBuilds: false

@@ -1,12 +1,15 @@
+import type { ReactNode } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useAuth } from './auth';
 import { CURRENT_PHASE } from './config';
-import { canSee, homeFor, isLive, PAGES } from './nav';
+import { canSee, canUseStudio, homeFor, isLive, PAGES } from './nav';
+import { Calendar } from './pages/Calendar';
+import { Studio } from './pages/Studio';
 import { Login } from './pages/Login';
 import { Placeholder } from './pages/Placeholder';
 import { Shell } from './Shell';
 
-function Message({ title, body, action }: { title: string; body: string; action?: React.ReactNode }) {
+function Message({ title, body, action }: { title: string; body: string; action?: ReactNode }) {
   return (
     <div className="center">
       <div className="card login">
@@ -47,8 +50,13 @@ export function App() {
     <Routes>
       <Route element={<Shell />}>
         {PAGES.filter((p) => canSee(roles, p) && isLive(p, CURRENT_PHASE)).map((p) => (
-          <Route key={p.path} path={p.path} element={<Placeholder page={p} />} />
+          <Route
+            key={p.path}
+            path={p.path}
+            element={p.path === '/lich-noi-dung' ? <Calendar /> : <Placeholder page={p} />}
+          />
         ))}
+        {canUseStudio(roles) && <Route path="/studio/:id" element={<Studio />} />}
         <Route path="*" element={<Navigate to={home} replace />} />
       </Route>
     </Routes>

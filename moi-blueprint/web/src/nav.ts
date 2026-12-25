@@ -104,3 +104,10 @@ export function homeFor(roles: readonly Role[], currentPhase: number): string | 
   const page = menuFor(roles).find((p) => isLive(p, currentPhase));
   return page ? page.path : null;
 }
+
+/** Roles that may create and edit posts in Content Studio. */
+export const STUDIO_ROLES: readonly Role[] = ['owner', 'manager', 'creator'];
+
+export function canUseStudio(roles: readonly Role[]): boolean {
+  return STUDIO_ROLES.some((r) => roles.includes(r));
+}
