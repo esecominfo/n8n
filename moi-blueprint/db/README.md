@@ -35,3 +35,5 @@ It is separate from `public` (check-in app) and `crm` (marketing mirror of GHL).
 - RLS: only Auth users listed as active in `leadcrm.staff` can read or write; only admins delete leads or manage staff and lookups; activities are append-only.
 - Before using it from `supabase-js`, add `leadcrm` under Project Settings → Data API → Exposed schemas, then call `supabase.schema('leadcrm')`.
 - Keep treatment or medical details out of this schema.
+
+> **Status (parked):** leadcrm is on hold. It may overlap with another CRM being built separately; decide whether to keep, merge or drop it before building on it. Nothing reads or writes it yet.
